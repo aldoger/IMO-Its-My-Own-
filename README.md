@@ -89,10 +89,7 @@ The storage backend responsible for:
 
 Build the CLI:
 
-```bash
-cd cmd_tool
-go build
-```
+The command line app uses cmake as builder. 
 
 Build the server:
 
