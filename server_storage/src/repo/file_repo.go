@@ -12,7 +12,7 @@ type FileRepo struct {
 	db *gorm.DB
 }
 
-func NewFileRepo(db *gorm.DB) FileRepo {
+func NewFileRepository(db *gorm.DB) FileRepo {
 	return FileRepo{db: db}
 }
 

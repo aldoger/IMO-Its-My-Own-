@@ -15,12 +15,22 @@ func Config(db *gorm.DB) *gin.Engine {
 
 	eng.MaxMultipartMemory = 8 << 20
 
-	userRepo := repo.NewUserRepo(db)
+	userRepo := repo.NewUserRepository(db)
 	userService := service.NewUserService(&userRepo)
 	userController := controller.NewUserController(&userService)
 
+	fileRepo := repo.NewFileRepository(db)
+	fileService := service.NewFileService(&fileRepo)
+	fileController := controller.NewFileController(&fileService)
+
+	shareRepo := repo.NewShareRepository(db)
+	shareService := service.NewShareService(&shareRepo)
+	shareController := controller.NewShareController(&shareService)
+
 	routes.Hello(eng)
 	routes.User(eng, userController)
+	routes.File(eng, fileController)
+	routes.Share(eng, shareController)
 
 	return eng
 }
