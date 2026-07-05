@@ -15,13 +15,13 @@ func NewUserRepository(db *gorm.DB) UserRepo {
 	return UserRepo{db: db}
 }
 
-func (r *UserRepo) CreateUser(ctx context.Context, tx *gorm.DB, user model.User) (model.User, error) {
+func (r *UserRepo) CreateUser(ctx context.Context, tx *gorm.DB, user *model.User) (*model.User, error) {
 	if tx == nil {
 		tx = r.db
 	}
 
 	if err := tx.Create(user).Error; err != nil {
-		return model.User{}, err
+		return nil, err
 	}
 
 	return user, nil

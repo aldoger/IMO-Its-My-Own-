@@ -16,12 +16,12 @@ func NewFileRepository(db *gorm.DB) FileRepo {
 	return FileRepo{db: db}
 }
 
-func (r *FileRepo) AddFile(ctx context.Context, tx *gorm.DB, file model.File) error {
+func (r *FileRepo) AddFile(ctx context.Context, tx *gorm.DB, file *model.File) error {
 	if tx == nil {
 		tx = r.db
 	}
 
-	if err := tx.WithContext(ctx).Create(&file).Error; err != nil {
+	if err := tx.WithContext(ctx).Create(file).Error; err != nil {
 		return err
 	}
 

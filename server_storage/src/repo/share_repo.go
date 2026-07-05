@@ -16,7 +16,7 @@ func NewShareRepository(db *gorm.DB) ShareRepository {
 	return ShareRepository{db: db}
 }
 
-func (r *ShareRepository) Create(ctx context.Context, tx *gorm.DB, share model.Share) error {
+func (r *ShareRepository) Create(ctx context.Context, tx *gorm.DB, share *model.Share) error {
 
 	if tx == nil {
 		tx = r.db

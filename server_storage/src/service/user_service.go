@@ -18,7 +18,7 @@ func NewUserService(userRepo *repo.UserRepo) UserService {
 func (s *UserService) CreateUser(ctx context.Context, userData dto.CreateUserRequest) (dto.CreateUserResponse, error) {
 	newUser := model.NewUser(userData.Username)
 
-	userID, err := s.userRepo.CreateUser(ctx, nil, newUser)
+	userID, err := s.userRepo.CreateUser(ctx, nil, &newUser)
 	if err != nil {
 		return dto.CreateUserResponse{}, err
 	}

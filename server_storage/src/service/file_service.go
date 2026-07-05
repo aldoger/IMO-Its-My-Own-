@@ -34,7 +34,7 @@ func (s *FileService) Upload(ctx context.Context, fileData *dto.UploadFileReques
 	})
 
 	g.Go(func() error {
-		return s.fileRepo.AddFile(ctx, nil, file)
+		return s.fileRepo.AddFile(ctx, nil, &file)
 	})
 
 	if err := g.Wait(); err != nil {

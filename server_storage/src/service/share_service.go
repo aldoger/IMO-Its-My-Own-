@@ -64,7 +64,7 @@ func (s *ShareService) CreateShare(ctx context.Context, shareData dto.CreateShar
 
 	newShare := model.NewShare(uuidFile, uuidUser)
 
-	if err := s.shareRepo.Create(ctx, nil, newShare); err != nil {
+	if err := s.shareRepo.Create(ctx, nil, &newShare); err != nil {
 		return err
 	}
 
