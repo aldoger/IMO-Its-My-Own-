@@ -11,7 +11,8 @@ type File struct {
 	Filename string    `json:"filename"`
 	Size     uint      `json:"size"`
 
-	Owner User `gorm:"foreignKey:OwnerID;references:ID"`
+	Owner  User    `gorm:"foreignKey:OwnerID;references:ID"`
+	Shares []Share `gorm:"foreignKey:FileID"`
 }
 
 func (u *File) BeforeCreate(tx *gorm.DB) (err error) {

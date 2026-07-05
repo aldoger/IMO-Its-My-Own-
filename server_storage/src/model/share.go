@@ -11,8 +11,8 @@ type Share struct {
 	FileID     uuid.UUID `json:"file_id"`
 	SharedToID uuid.UUID `json:"shared_to_id"`
 
-	File     File `gorm:"foreignKey:FileID"`
-	SharedTo User `gorm:"foreignKey:SharedToID"`
+	File     File `gorm:"foreignKey:FileID;references:ID"`
+	SharedTo User `gorm:"foreignKey:SharedToID;references:ID"`
 }
 
 func (s *Share) BeforeCreate(tx *gorm.DB) (err error) {

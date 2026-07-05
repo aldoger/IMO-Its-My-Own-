@@ -6,11 +6,12 @@ import (
 )
 
 type User struct {
-	ID       uuid.UUID `gorm:"type:uuid;primaryKey" json:"id"`
-	Username string    `gorm:"type:varchar(100);not null;unique" json:"username"`
+	ID uuid.UUID `gorm:"type:uuid;primaryKey"`
 
-	Files       []File  `gorm:"foreignKey:OwnerID;references:ID"`
-	SharedFiles []Share `gorm:"foreignKey:SharedID;references:ID"`
+	Username string `json:"username"`
+
+	Files       []File  `gorm:"foreignKey:OwnerID"`
+	SharedFiles []Share `gorm:"foreignKey:SharedToID"`
 }
 
 func (u *User) BeforeCreate(tx *gorm.DB) (err error) {
